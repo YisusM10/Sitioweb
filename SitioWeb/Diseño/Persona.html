@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre Mí</title>
+    <link rel="stylesheet" href="Persona.css"> <!-- Conecta al CSS -->
+    <script>
+        // Función para mostrar/ocultar secciones
+        function toggleSection(id) {
+            const section = document.getElementById(id);
+            section.classList.toggle("hidden");
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Título Principal -->
+        <h1>Sobre Mí</h1>
+
+        <!-- Botones para controlar secciones -->
+        <div class="menu-botones">
+            <button onclick="toggleSection('info-personal')">Ver Sobre Mí</button>
+            <button onclick="toggleSection('abuelos')">Ver Abuelos</button>
+            <button onclick="toggleSection('historia')">Ver Historia</button>
+            <button onclick="toggleSection('social')">Ver Redes Sociales</button>
+        </div>
+
+        <!-- Datos Personales -->
+        <section id="info-personal" class="info-personal hidden">
+            <p><strong>Nombre:</strong> {{Nombre}} {{Apellido}}</p>
+            <p><strong>Fecha de nacimiento:</strong> {{FechaNacimiento}}</p>
+            <p><strong>Descripción:</strong> {{Descripcion}}</p>
+            <div class="foto">
+                <img src="../assets/img/{{getFilename FotoUrl}}" alt="Foto de {{Nombre}}">
+            </div>
+        </section>
+
+        <!-- Abuelos -->
+        <section id="abuelos" class="abuelos hidden">
+            <h2>Mis Abuelos</h2>
+            <div class="tree">
+                <div class="tree-level">
+                    {{#each Abuelos}}
+                    <div class="node">
+                        <img src="../assets/img/{{getFilename FotoUrl}}" alt="{{Nombre}}">
+                        <p>{{Nombre}}</p>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+        </section>
+
+        <!-- Línea de Tiempo -->
+        <section id="historia" class="historia hidden">
+            <h2>Línea de Tiempo</h2>
+            <div class="timeline">
+                {{#each Eventos}}
+                <div class="timeline-item {{Tipo}}">
+                    <div class="timeline-date">{{Fecha}}</div>
+                    <div class="timeline-content">
+                        <h3>{{Titulo}}</h3>
+                        <p>{{Descripcion}}</p>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <!-- Redes Sociales -->
+        <section id="social" class="social hidden">
+            <h2>Redes Sociales</h2>
+            <ul class="redes-sociales">
+                {{#each Redes}}
+                <li><a href="{{Url}}" target="_blank">{{Plataforma}}</a></li>
+                {{/each}}
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

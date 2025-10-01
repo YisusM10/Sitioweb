@@ -1,0 +1,30 @@
+﻿<div class="container">
+    <h1>Mis Pasatiempos</h1>
+    <div class="gallery">
+        {{#each Pasatiempos}}
+        <div class="card">
+            <img src="../assets/img/{{getFilename ImagenUrl}}" alt="{{Nombre}}">
+            <h3>{{Nombre}}</h3>
+
+            <!-- Botón para mostrar descripción -->
+            <button class="desc-btn">
+                Ver Información
+            </button>
+
+            <p>{{Descripcion}}</p>
+        </div>
+        {{/each}}
+    </div>
+</div>
+
+<script>
+    // Selecciona todos los botones de descripción
+    const buttons = document.querySelectorAll('.desc-btn');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const desc = btn.nextElementSibling;
+            desc.classList.toggle('show');
+        });
+    });
+</script>

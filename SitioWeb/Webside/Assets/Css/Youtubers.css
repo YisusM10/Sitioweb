@@ -1,0 +1,202 @@
+﻿/* === youtubers-dark.css - Versión Cinemática con Glow === */
+
+/* Variables globales */
+:root {
+    --bg-dark: #0f0f0f;
+    --bg-surface: #181818;
+    --text-primary: #fff;
+    --text-secondary: #aaa;
+    --accent-red: #ff0000;
+    --accent-red-hover: #cc0000;
+    --divider: #303030;
+}
+
+/* Reset y body */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Roboto", "Arial", sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+/* Layout general */
+.page-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-dark);
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--divider);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.youtube-logo img {
+    width: 50px;
+    height: auto;
+}
+
+/* Barra de búsqueda */
+.search-bar {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+    .search-bar form {
+        display: flex;
+        width: 60%;
+        max-width: 600px;
+    }
+
+    .search-bar input {
+        flex: 1;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 50px 0 0 50px;
+        outline: none;
+        font-size: 1rem;
+        background: #202020;
+        color: #fff;
+    }
+
+    .search-bar button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 0 50px 50px 0;
+        background: var(--accent-red);
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .search-bar button:hover {
+            background: var(--accent-red-hover);
+        }
+
+/* Contenido principal */
+.main-content {
+    flex: 1;
+    padding: 24px;
+}
+
+    .main-content h1 {
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+        border-bottom: 1px solid var(--divider);
+        padding-bottom: 10px;
+    }
+
+/* Galería */
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Card estilo fila */
+.card {
+    display: flex;
+    background: var(--bg-surface);
+    border-radius: 12px;
+    padding: 16px;
+    gap: 20px;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+    .card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 0 20px rgba(255,0,0,0.6), 0 0 40px rgba(255,0,0,0.3);
+    }
+
+    /* Logo canal */
+    .card img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid var(--accent-red);
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+        .card img:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-red-hover);
+            box-shadow: 0 0 15px rgba(255,0,0,0.7);
+        }
+
+    /* Texto canal */
+    .card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+        .card h3 a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .card h3 a:hover {
+                color: var(--accent-red);
+            }
+
+/* Descripción */
+.description-text {
+    display: none;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+    .description-text.show {
+        display: block;
+        color: var(--text-primary);
+    }
+
+/* Botón descripción */
+.desc-btn {
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    text-transform: uppercase;
+}
+
+    .desc-btn:hover {
+        background: linear-gradient(135deg, #cc0000, #990000);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-bar form {
+        width: 90%;
+    }
+
+    .card {
+        flex-direction: column;
+        text-align: center;
+    }
+}

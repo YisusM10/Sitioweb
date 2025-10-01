@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTubers Favoritos - YouTube</title>
+    <link rel="stylesheet" href="youtubers-dark.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header arriba -->
+    <header class="header">
+        <div class="youtube-logo">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/023/986/704/small_2x/youtube-logo-youtube-logo-transparent-youtube-icon-transparent-free-free-png.png" alt="YouTube Logo">
+        </div>
+        <div class="search-bar">
+            <form action="#">
+                <input type="text" placeholder="Buscar...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <h1>Mis Youtubers Favoritos</h1>
+        <div class="gallery">
+            {{#each Youtubers}}
+            <div class="card">
+                <div class="card-left">
+                    <img src="../assets/img/{{getFilename LogoUrl}}" alt="{{NombreCanal}}">
+                </div>
+                <div class="card-right">
+                    <h3><a href="{{UrlCanal}}" target="_blank">{{NombreCanal}}</a></h3>
+                    <p class="description-text">{{Descripcion}}</p>
+                    <button class="desc-btn">Ver Descripción</button>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </main>
+
+    <!-- Script descripción -->
+    <script>
+        document.querySelectorAll('.desc-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const card = this.closest('.card');
+                const description = card.querySelector('.description-text');
+                if (description.classList.contains('show')) {
+                    description.classList.remove('show');
+                    this.textContent = 'Ver Descripción';
+                } else {
+                    description.classList.add('show');
+                    this.textContent = 'Ocultar';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

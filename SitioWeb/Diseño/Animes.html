@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Animes y Series</title>
+    <link rel="stylesheet" href="../Assets/Css/AnimesSeries.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Animes y Series Favoritas</h1>
+        <div class="gallery">
+            {{#each Animes}}
+            <div class="card">
+                <img src="../assets/img/{{getFilename PortadaUrl}}" alt="{{Titulo}}">
+                <h3>{{Titulo}}</h3>
+
+                
+                <button class="desc-btn" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">
+                    Ver Descripción
+                </button>
+
+                <p>{{Descripcion}}</p>
+
+                
+                {{#if TrailerUrl}}
+                <iframe width="300" height="200"
+                        src="{{TrailerUrl}}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                </iframe>
+                {{/if}}
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Webside\Assets\Css\AnimesSeries.css" />
+    <None Remove="Webside\Assets\Css\Contacto.css" />
+    <None Remove="Webside\Assets\Css\PasaTiempos.css" />
+    <None Remove="Webside\Assets\Css\Persona.css" />
+    <None Remove="Webside\Assets\Css\Youtubers.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Webside\Assets\Css\AnimesSeries.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Webside\Assets\Css\Contacto.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Webside\Assets\Css\PasaTiempos.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Webside\Assets\Css\Persona.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Webside\Assets\Css\Youtubers.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Handlebars.Net" Version="2.1.6" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Diseño\Animes.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Diseño\Contacto.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Diseño\layout.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Diseño\Pasatiempos.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Diseño\Persona.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Diseño\Youtubers.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Teamplaes\InformacionPersonal.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templaes\InformacionPersonal.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Webside\.gitkeeps">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Webside\Assets\Img\Animes\" />
+    <Folder Include="Webside\Assets\Img\Abuelos\" />
+    <Folder Include="Webside\Assets\Img\Pasatiempo\" />
+    <Folder Include="Webside\Assets\Img\Persona\" />
+    <Folder Include="Webside\Assets\Img\Youtubers\" />
+    <Folder Include="Webside\Assets\Js\" />
+    <Folder Include="Webside\Data\" />
+    <Folder Include="Webside\Pages\" />
+  </ItemGroup>
+
+</Project>
